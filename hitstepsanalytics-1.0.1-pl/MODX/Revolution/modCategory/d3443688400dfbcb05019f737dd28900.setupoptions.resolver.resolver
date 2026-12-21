@@ -1,0 +1,34 @@
+<?php
+/** Apply explicit install-time opt-in to the plugin's native properties. */
+if (!in_array($options[xPDOTransport::PACKAGE_ACTION] ?? null, [
+    xPDOTransport::ACTION_INSTALL,
+    xPDOTransport::ACTION_UPGRADE,
+], true)) {
+    return true;
+}
+$xpdo = $object->xpdo;
+$policyFile = MODX_CORE_PATH . 'components/hitstepsanalytics/src/AnalyticsPolicy.php';
+if (!is_file($policyFile)) {
+    $xpdo->log(xPDO::LOG_LEVEL_ERROR, '[Hitsteps Analytics] Shared site-code policy is missing while applying install options.');
+    return false;
+}
+require_once $policyFile;
+$plugin = $xpdo->getObject('modPlugin', ['name' => 'Hitsteps Analytics']);
+if (!$plugin) {
+    $xpdo->log(xPDO::LOG_LEVEL_ERROR, '[Hitsteps Analytics] Plugin not found while applying install options.');
+    return false;
+}
+$properties = $plugin->getProperties();
+$optedIn = isset($options['enableTracking']) && (string) $options['enableTracking'] === '1';
+$code = HitstepsAnalyticsPolicy::normalizeCode($options['siteCode'] ?? '');
+$properties['tracking_enabled'] = $optedIn && $code !== null;
+$properties['site_code'] = $code ?? '';
+$plugin->setProperties($properties);
+if (!$plugin->save()) {
+    $xpdo->log(xPDO::LOG_LEVEL_ERROR, '[Hitsteps Analytics] Could not save the tracking opt-in settings.');
+    return false;
+}
+if ($optedIn && $code === null) {
+    $xpdo->log(xPDO::LOG_LEVEL_WARN, '[Hitsteps Analytics] Tracking remains off because the site code is missing or invalid.');
+}
+return true;

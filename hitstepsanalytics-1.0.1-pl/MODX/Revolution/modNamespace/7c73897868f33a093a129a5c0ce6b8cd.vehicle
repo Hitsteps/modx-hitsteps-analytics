@@ -1,0 +1,17 @@
+<?php return array (
+  'unique_key' => 'name',
+  'preserve_keys' => true,
+  'update_object' => true,
+  'resolve_files' => true,
+  'resolve_php' => true,
+  'namespace' => 'hitstepsanalytics',
+  'resolve' => NULL,
+  'validate' => NULL,
+  'vehicle_class' => 'xPDO\\Transport\\xPDOObjectVehicle',
+  'guid' => 'f9c8db2952e3c366b9b295c0798d2559',
+  'package' => '',
+  'class' => 'MODX\\Revolution\\modNamespace',
+  'signature' => '7c73897868f33a093a129a5c0ce6b8cd',
+  'native_key' => 'hitstepsanalytics',
+  'object' => '{"name":"hitstepsanalytics","path":"{core_path}components\\/hitstepsanalytics\\/","assets_path":""}',
+);

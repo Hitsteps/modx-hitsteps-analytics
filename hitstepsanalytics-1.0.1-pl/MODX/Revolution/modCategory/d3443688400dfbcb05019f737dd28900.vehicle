@@ -1,0 +1,105 @@
+<?php return array (
+  'unique_key' => 'category',
+  'preserve_keys' => false,
+  'update_object' => true,
+  'related_objects' => 
+  array (
+    'Plugins' => 
+    array (
+      '9aa305e398a234af6e1823ffa0a37ec6' => 
+      array (
+        'preserve_keys' => false,
+        'update_object' => true,
+        'unique_key' => 'name',
+        'related_objects' => 
+        array (
+          'PluginEvents' => 
+          array (
+            '14ddb19efe44b9cb3ab4dd2bbc9e899a' => 
+            array (
+              'update_object' => true,
+              'preserve_keys' => true,
+              'unique_key' => 
+              array (
+                0 => 'pluginid',
+                1 => 'event',
+              ),
+              'class' => 'MODX\\Revolution\\modPluginEvent',
+              'object' => '{"pluginid":0,"event":"OnWebPagePrerender","priority":0,"propertyset":0}',
+              'guid' => '6c3001cb4c4162d26b0d139f1a22d0c1',
+              'native_key' => 
+              array (
+                0 => 0,
+                1 => 'OnWebPagePrerender',
+              ),
+              'signature' => '8dea13b205b37cbd3a8e800b756f357a',
+            ),
+          ),
+        ),
+        'related_object_attributes' => 
+        array (
+          'PluginEvents' => 
+          array (
+            'update_object' => true,
+            'preserve_keys' => true,
+            'unique_key' => 
+            array (
+              0 => 'pluginid',
+              1 => 'event',
+            ),
+          ),
+        ),
+        'class' => 'MODX\\Revolution\\modPlugin',
+        'object' => '{"id":null,"source":0,"property_preprocess":0,"name":"Hitsteps Analytics","description":"Opt-in Hitsteps analytics loader for public HTML pages.","editor_type":0,"category":0,"cache_type":0,"plugincode":"\\/** Public-page Hitsteps loader for MODX Revolution 3.x. *\\/\\nrequire_once MODX_CORE_PATH . \'components\\/hitstepsanalytics\\/src\\/AnalyticsPolicy.php\';\\n\\n$path = parse_url($_SERVER[\'REQUEST_URI\'] ?? \'\\/\', PHP_URL_PATH);\\n$path = is_string($path) ? $path : \'\\/\';\\n$html = (string) ($modx->resource->_output ?? \'\');\\n$contentType = $modx->resource->getOne(\'ContentType\');\\nif (HitstepsAnalyticsPolicy::shouldInject([\\n    \'tracking_enabled\' => $scriptProperties[\'tracking_enabled\'] ?? false,\\n    \'site_code\' => $scriptProperties[\'site_code\'] ?? \'\',\\n    \'method\' => $_SERVER[\'REQUEST_METHOD\'] ?? \'GET\',\\n    \'context_key\' => $modx->context->key ?? \'\',\\n    \'content_type\' => $contentType ? (string) $contentType->get(\'mime_type\') : \'\',\\n    \'path\' => $path,\\n    \'excluded_paths\' => $scriptProperties[\'excluded_paths\'] ?? \'\',\\n    \'output\' => $html,\\n])) {\\n    $code = HitstepsAnalyticsPolicy::normalizeCode($scriptProperties[\'site_code\'] ?? \'\');\\n    if ($code !== null && !HitstepsAnalyticsPolicy::hasMatchingLoader($html, $code)) {\\n        $modx->resource->_output = HitstepsAnalyticsPolicy::inject($html, $code);\\n    }\\n}\\n","locked":0,"properties":"a:3:{i:0;a:5:{s:4:\\"name\\";s:16:\\"tracking_enabled\\";s:4:\\"desc\\";s:24:\\"Enable Hitsteps tracking\\";s:4:\\"type\\";s:13:\\"combo-boolean\\";s:7:\\"options\\";s:0:\\"\\";s:5:\\"value\\";b:0;}i:1;a:5:{s:4:\\"name\\";s:9:\\"site_code\\";s:4:\\"desc\\";s:18:\\"Hitsteps site code\\";s:4:\\"type\\";s:9:\\"textfield\\";s:7:\\"options\\";s:0:\\"\\";s:5:\\"value\\";s:0:\\"\\";}i:2;a:5:{s:4:\\"name\\";s:14:\\"excluded_paths\\";s:4:\\"desc\\";s:55:\\"Excluded path prefixes, one per line or comma-separated\\";s:4:\\"type\\";s:8:\\"textarea\\";s:7:\\"options\\";s:0:\\"\\";s:5:\\"value\\";s:0:\\"\\";}}","disabled":0,"moduleguid":"","static":0,"static_file":"","content":"\\/** Public-page Hitsteps loader for MODX Revolution 3.x. *\\/\\nrequire_once MODX_CORE_PATH . \'components\\/hitstepsanalytics\\/src\\/AnalyticsPolicy.php\';\\n\\n$path = parse_url($_SERVER[\'REQUEST_URI\'] ?? \'\\/\', PHP_URL_PATH);\\n$path = is_string($path) ? $path : \'\\/\';\\n$html = (string) ($modx->resource->_output ?? \'\');\\n$contentType = $modx->resource->getOne(\'ContentType\');\\nif (HitstepsAnalyticsPolicy::shouldInject([\\n    \'tracking_enabled\' => $scriptProperties[\'tracking_enabled\'] ?? false,\\n    \'site_code\' => $scriptProperties[\'site_code\'] ?? \'\',\\n    \'method\' => $_SERVER[\'REQUEST_METHOD\'] ?? \'GET\',\\n    \'context_key\' => $modx->context->key ?? \'\',\\n    \'content_type\' => $contentType ? (string) $contentType->get(\'mime_type\') : \'\',\\n    \'path\' => $path,\\n    \'excluded_paths\' => $scriptProperties[\'excluded_paths\'] ?? \'\',\\n    \'output\' => $html,\\n])) {\\n    $code = HitstepsAnalyticsPolicy::normalizeCode($scriptProperties[\'site_code\'] ?? \'\');\\n    if ($code !== null && !HitstepsAnalyticsPolicy::hasMatchingLoader($html, $code)) {\\n        $modx->resource->_output = HitstepsAnalyticsPolicy::inject($html, $code);\\n    }\\n}\\n"}',
+        'guid' => '054582cb7497e488b5c52d93c95ddf20',
+        'native_key' => NULL,
+        'signature' => 'be988cf45d5e1ac7a8cfcb0cbbfe9958',
+      ),
+    ),
+  ),
+  'related_object_attributes' => 
+  array (
+    'Plugins' => 
+    array (
+      'preserve_keys' => false,
+      'update_object' => true,
+      'unique_key' => 'name',
+      'related_objects' => true,
+      'related_object_attributes' => 
+      array (
+        'PluginEvents' => 
+        array (
+          'update_object' => true,
+          'preserve_keys' => true,
+          'unique_key' => 
+          array (
+            0 => 'pluginid',
+            1 => 'event',
+          ),
+        ),
+      ),
+    ),
+  ),
+  'namespace' => 'hitstepsanalytics',
+  'resolve' => 
+  array (
+    0 => 
+    array (
+      'type' => 'file',
+      'body' => '{"source":"hitstepsanalytics-1.0.1-pl\\/MODX\\/Revolution\\/modCategory\\/d3443688400dfbcb05019f737dd28900\\/0\\/","target":"return MODX_CORE_PATH . \'components\\/hitstepsanalytics\\/\';","name":"src"}',
+    ),
+    1 => 
+    array (
+      'type' => 'php',
+      'body' => '{"source":"hitstepsanalytics-1.0.1-pl\\/MODX\\/Revolution\\/modCategory\\/d3443688400dfbcb05019f737dd28900.setupoptions.resolver.resolver","type":"php","name":"setupoptions.resolver"}',
+    ),
+  ),
+  'validate' => NULL,
+  'vehicle_class' => 'xPDO\\Transport\\xPDOObjectVehicle',
+  'guid' => '4b1a3bfada25fa9b2c935b044f3b25e1',
+  'package' => '',
+  'class' => 'MODX\\Revolution\\modCategory',
+  'signature' => 'd3443688400dfbcb05019f737dd28900',
+  'native_key' => NULL,
+  'object' => '{"id":null,"parent":0,"category":"Hitsteps Analytics","rank":0}',
+);
